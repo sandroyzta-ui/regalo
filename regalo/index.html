@@ -1,0 +1,1889 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#141418">
+    <title>Para ti, Diana ❤️</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            /* Temática únicamente de colores de Pucca y Garu */
+            --pg-red: #D90429;
+            --pg-red-bright: #EF233C;
+            --pg-red-deep: #9B001B;
+            --pg-red-soft: #FFD6DF;
+            --pg-black: #141418;
+            --pg-charcoal: #24242C;
+            --pg-paper: #FFFDFC;
+            --pg-ink: #1E1E24;
+            --pg-ink-muted: #5C5559;
+            --pg-gold: #FFD166;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+            height: 100dvh;
+            overflow: hidden;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--pg-black);
+            color: var(--pg-ink);
+            overscroll-behavior: none;
+        }
+
+        /* --- FONDO FIJO CON 1.PNG --- */
+        .bg-wallpaper {
+            position: fixed;
+            inset: 0;
+            background-image: url('1.png');
+            background-position: center center;
+            background-size: cover;
+            background-repeat: no-repeat;
+            z-index: 0;
+        }
+
+        .bg-veil {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at 50% 45%,
+                    rgba(20, 20, 24, 0.25) 0%,
+                    rgba(20, 20, 24, 0.62) 100%);
+            backdrop-filter: blur(1.5px);
+            -webkit-backdrop-filter: blur(1.5px);
+            z-index: 1;
+            transition: background 0.8s ease, backdrop-filter 0.8s ease;
+        }
+
+        body.reading-mode .bg-veil {
+            background: radial-gradient(circle at 50% 50%,
+                    rgba(20, 20, 24, 0.42) 0%,
+                    rgba(20, 20, 24, 0.74) 100%);
+            backdrop-filter: blur(3px);
+            -webkit-backdrop-filter: blur(3px);
+        }
+
+        /* --- PARTÍCULAS ROMÁNTICAS FLOTANTES --- */
+        #ambient-particles {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 2;
+            overflow: hidden;
+        }
+
+        .floating-particle {
+            position: absolute;
+            bottom: -40px;
+            animation: riseUp linear forwards;
+            opacity: 0;
+            user-select: none;
+        }
+
+        @keyframes riseUp {
+            0% {
+                transform: translateY(0) translateX(0) scale(0.7) rotate(0deg);
+                opacity: 0;
+            }
+
+            15% {
+                opacity: 0.82;
+            }
+
+            85% {
+                opacity: 0.72;
+            }
+
+            100% {
+                transform: translateY(-112dvh) translateX(var(--drift, 20px)) scale(1.08) rotate(var(--rot, 25deg));
+                opacity: 0;
+            }
+        }
+
+        /* --- BOTÓN DE MÚSICA DISCRETO --- */
+        #music-toggle {
+            position: fixed;
+            top: max(14px, env(safe-area-inset-top, 14px));
+            right: 14px;
+            z-index: 95;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 1.5px solid rgba(255, 255, 255, 0.35);
+            background: rgba(20, 20, 24, 0.82);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            color: #fff;
+            font-size: 1.05rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+            opacity: 0;
+            pointer-events: none;
+            transform: scale(0.8);
+            transition: opacity 0.4s ease, transform 0.3s ease;
+        }
+
+        #music-toggle.visible {
+            opacity: 1;
+            pointer-events: auto;
+            transform: scale(1);
+        }
+
+        #music-toggle:active {
+            transform: scale(0.92);
+        }
+
+        /* --- ESCENAS --- */
+        .stage {
+            position: fixed;
+            inset: 0;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 24px 18px;
+            visibility: visible;
+            transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.6s;
+        }
+
+        .stage.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transform: scale(0.94);
+        }
+
+        /* ==========================================
+           ESCENA 1: EL CORAZÓN INICIAL
+        ========================================== */
+        .intro-card-glass {
+            background: rgba(20, 20, 24, 0.78);
+            border: 1.5px solid rgba(239, 35, 60, 0.65);
+            box-shadow:
+                0 22px 50px rgba(0, 0, 0, 0.65),
+                0 0 28px rgba(217, 4, 41, 0.28);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 28px;
+            padding: 32px 24px 28px;
+            width: min(90vw, 345px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .badge-top {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--pg-red);
+            color: #fff;
+            font-size: 0.74rem;
+            font-weight: 700;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            padding: 6px 16px;
+            border-radius: 999px;
+            box-shadow: 0 4px 14px rgba(217, 4, 41, 0.45);
+            margin-bottom: 16px;
+        }
+
+        .intro-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.75rem;
+            color: #fff;
+            line-height: 1.15;
+            text-shadow: 0 2px 14px rgba(217, 4, 41, 0.6);
+            margin-bottom: 6px;
+        }
+
+        .intro-subtitle {
+            color: rgba(255, 240, 243, 0.86);
+            font-size: 0.9rem;
+            line-height: 1.45;
+            margin-bottom: 22px;
+        }
+
+        .heart-trigger-btn {
+            position: relative;
+            width: 136px;
+            height: 136px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 4px 0 20px;
+            outline: none;
+        }
+
+        .heart-aura {
+            position: absolute;
+            inset: 8px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(239, 35, 60, 0.62) 0%, rgba(217, 4, 41, 0) 72%);
+            animation: auraPulse 1.6s infinite ease-in-out;
+        }
+
+        .heart-ring {
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            border: 1.5px dashed rgba(255, 214, 223, 0.5);
+            animation: slowSpin 16s linear infinite;
+        }
+
+        .heart-svg {
+            width: 102px;
+            height: 102px;
+            position: relative;
+            z-index: 2;
+            filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.6)) drop-shadow(0 0 16px rgba(239, 35, 60, 0.65));
+            animation: naturalHeartbeat 1.45s infinite ease-in-out;
+            transition: transform 0.3s ease;
+        }
+
+        .heart-trigger-btn:active .heart-svg {
+            transform: scale(0.9);
+        }
+
+        .tap-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 214, 223, 0.4);
+            color: #fff;
+            padding: 9px 18px;
+            border-radius: 999px;
+            font-size: 0.84rem;
+            font-weight: 600;
+            animation: gentleBounce 2s infinite ease-in-out;
+        }
+
+        @keyframes naturalHeartbeat {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            14% {
+                transform: scale(1.13);
+            }
+
+            28% {
+                transform: scale(1.02);
+            }
+
+            42% {
+                transform: scale(1.17);
+            }
+
+            65% {
+                transform: scale(1);
+            }
+        }
+
+        @keyframes auraPulse {
+
+            0%,
+            100% {
+                transform: scale(0.95);
+                opacity: 0.65;
+            }
+
+            50% {
+                transform: scale(1.2);
+                opacity: 1;
+            }
+        }
+
+        @keyframes slowSpin {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes gentleBounce {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-4px);
+            }
+        }
+
+        /* ==========================================
+           ESCENA 2: CARTA / SOBRE REALISTA LISTO PARA ABRIR
+        ========================================== */
+        .envelope-scene-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            max-width: 380px;
+            padding: 0 6px;
+        }
+
+        .envelope-kicker-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(20, 20, 24, 0.86);
+            border: 1.5px solid rgba(239, 35, 60, 0.75);
+            color: #fff;
+            padding: 7px 18px;
+            border-radius: 999px;
+            font-size: 0.76rem;
+            font-weight: 700;
+            letter-spacing: 1.3px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+        }
+
+        .envelope-heading {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.45rem;
+            color: #fff;
+            text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85), 0 0 18px rgba(217, 4, 41, 0.65);
+            margin-bottom: 22px;
+            text-align: center;
+            line-height: 1.15;
+        }
+
+        .envelope-stage-float {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            animation: floatEnvelope 3.2s ease-in-out infinite;
+        }
+
+        .envelope-stage-float.stopped {
+            animation: none;
+        }
+
+        @keyframes floatEnvelope {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-7px);
+            }
+        }
+
+        .envelope-box {
+            position: relative;
+            width: min(90vw, 344px);
+            aspect-ratio: 340 / 236;
+            cursor: pointer;
+            perspective: 1400px;
+            margin-bottom: 26px;
+            filter: drop-shadow(0 24px 38px rgba(0, 0, 0, 0.72));
+            transition: transform 0.3s ease;
+            outline: none;
+        }
+
+        .envelope-box:active {
+            transform: scale(0.98);
+        }
+
+        /* Interior oscuro del sobre (visible al abrir la solapa) */
+        .env-back-svg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            display: block;
+        }
+
+        /* Hoja real de la carta dentro del bolsillo lista para salir */
+        .env-letter-preview {
+            position: absolute;
+            left: 6%;
+            right: 6%;
+            top: 9%;
+            height: 80%;
+            background: linear-gradient(180deg, #FFFFFF 0%, #FFF7F8 100%);
+            border-radius: 12px;
+            border: 1.5px solid rgba(217, 4, 41, 0.3);
+            box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.22);
+            padding: 16px 16px 12px;
+            text-align: center;
+            z-index: 2;
+            transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.32s;
+            overflow: hidden;
+        }
+
+        .env-letter-preview::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--pg-black), var(--pg-red), var(--pg-black));
+        }
+
+        .env-letter-preview-title {
+            font-family: 'Lora', Georgia, serif;
+            font-weight: 700;
+            font-size: 1.15rem;
+            color: var(--pg-black);
+            margin-top: 4px;
+        }
+
+        .env-letter-preview-snippet {
+            font-family: 'Lora', Georgia, serif;
+            font-size: 0.74rem;
+            color: #4b4447;
+            line-height: 1.45;
+            margin-top: 8px;
+            opacity: 0.85;
+        }
+
+        /* Bolsillo frontal realista en papel marfil con pliegues y sombras SVG */
+        .env-pocket-svg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 3;
+            display: block;
+            pointer-events: none;
+        }
+
+        /* Etiqueta caligráfica frontal del sobre */
+        .env-front-label {
+            position: absolute;
+            bottom: 7.5%;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 4;
+            text-align: center;
+            pointer-events: none;
+            width: 82%;
+            transition: opacity 0.35s ease;
+        }
+
+        .env-front-to {
+            font-family: 'Great Vibes', cursive;
+            font-size: 1.75rem;
+            color: var(--pg-black);
+            line-height: 1.05;
+        }
+
+        .env-front-sub {
+            font-size: 0.62rem;
+            font-weight: 700;
+            letter-spacing: 1.8px;
+            text-transform: uppercase;
+            color: var(--pg-red);
+            margin-top: 2px;
+        }
+
+        /* Solapa superior 3D con bisagra real de doble cara */
+        .env-flap-wrap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 62%;
+            z-index: 5;
+            transform-origin: top center;
+            transform-style: preserve-3d;
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1), z-index 0s 0.35s;
+            pointer-events: none;
+        }
+
+        .env-flap-face {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+
+        .env-flap-inner {
+            transform: rotateX(180deg);
+        }
+
+        .env-flap-svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+            overflow: visible;
+        }
+
+        /* Sello de lacre 3D en relieve */
+        .wax-seal-wrap {
+            position: absolute;
+            top: 53%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 62px;
+            height: 62px;
+            z-index: 6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+            transition: transform 0.38s ease, opacity 0.32s ease;
+            animation: sealPulse 1.9s infinite ease-in-out;
+        }
+
+        .wax-seal-svg {
+            width: 100%;
+            height: 100%;
+            filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.55));
+        }
+
+        @keyframes sealPulse {
+
+            0%,
+            100% {
+                transform: translate(-50%, -50%) scale(1);
+            }
+
+            50% {
+                transform: translate(-50%, -50%) scale(1.08);
+            }
+        }
+
+        /* Animación al abrir la carta */
+        .envelope-box.opening .wax-seal-wrap {
+            transform: translate(-50%, -50%) scale(1.35);
+            opacity: 0;
+            animation: none;
+        }
+
+        .envelope-box.opening .env-flap-wrap {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+
+        .envelope-box.opening .env-letter-preview {
+            transform: translateY(-54%);
+        }
+
+        .envelope-open-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            background: linear-gradient(135deg, var(--pg-red-bright) 0%, var(--pg-red-deep) 100%);
+            border: 1.5px solid rgba(255, 255, 255, 0.92);
+            color: #fff;
+            padding: 12px 26px;
+            border-radius: 999px;
+            font-size: 0.92rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55), 0 0 20px rgba(217, 4, 41, 0.45);
+            animation: gentleBounce 2s infinite ease-in-out;
+            transition: transform 0.2s ease;
+        }
+
+        .envelope-open-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* ==========================================
+           ESCENA 3: CARTA LIMPIA Y ELEGANTE EN CELULAR
+        ========================================== */
+        #stage-letter {
+            display: block;
+            overflow-y: auto;
+            overflow-x: hidden;
+            -webkit-overflow-scrolling: touch;
+            padding: max(20px, env(safe-area-inset-top, 20px)) 16px max(52px, env(safe-area-inset-bottom, 52px));
+        }
+
+        .letter-wrapper {
+            width: 100%;
+            max-width: 420px;
+            margin: 6px auto 24px;
+            animation: unfoldLetter 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes unfoldLetter {
+            from {
+                opacity: 0;
+                transform: translateY(28px) scale(0.97);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Tarjeta limpia, sin bordes dobles ni recortes en las esquinas */
+        .letter-sheet {
+            position: relative;
+            background: var(--pg-paper);
+            border-radius: 24px;
+            border: 1.5px solid rgba(217, 4, 41, 0.24);
+            box-shadow:
+                0 20px 48px rgba(0, 0, 0, 0.58),
+                0 2px 10px rgba(217, 4, 41, 0.12);
+            padding: 30px 22px 28px;
+        }
+
+        /* Acento superior centrado y limpio */
+        .letter-emblem {
+            width: 48px;
+            height: 48px;
+            margin: 0 auto 12px;
+            border-radius: 50%;
+            background: var(--pg-black);
+            border: 2px solid var(--pg-red);
+            box-shadow: 0 6px 16px rgba(217, 4, 41, 0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+        }
+
+        .letter-header {
+            text-align: center;
+            margin-bottom: 22px;
+        }
+
+        .letter-kicker {
+            display: inline-block;
+            background: var(--pg-black);
+            color: #fff;
+            font-size: 0.68rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            padding: 5px 14px;
+            border-radius: 999px;
+            margin-bottom: 12px;
+        }
+
+        .letter-greeting {
+            font-family: 'Lora', Georgia, serif;
+            font-size: 1.68rem;
+            font-weight: 700;
+            color: var(--pg-black);
+            line-height: 1.25;
+        }
+
+        .letter-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin: 14px auto 0;
+        }
+
+        .letter-divider::before,
+        .letter-divider::after {
+            content: '';
+            height: 1.5px;
+            width: 56px;
+            border-radius: 2px;
+            background: linear-gradient(90deg, transparent, rgba(217, 4, 41, 0.65));
+        }
+
+        .letter-divider::after {
+            background: linear-gradient(90deg, rgba(217, 4, 41, 0.65), transparent);
+        }
+
+        .letter-divider span {
+            color: var(--pg-red);
+            font-size: 0.9rem;
+        }
+
+        /* Texto amplio y cómodo de leer en móvil */
+        .letter-body {
+            font-family: 'Lora', Georgia, serif;
+            font-size: 1.01rem;
+            line-height: 1.76;
+            color: var(--pg-ink);
+            text-align: left;
+        }
+
+        .letter-body p {
+            margin-bottom: 16px;
+        }
+
+        .letter-remember-intro {
+            font-weight: 600;
+            color: var(--pg-black);
+            margin-top: 20px;
+            margin-bottom: 12px !important;
+        }
+
+        /* Cita final con borde uniforme y limpio en los 4 lados */
+        .letter-final-quote {
+            background: linear-gradient(180deg, #FFF4F6 0%, #FFE9EE 100%);
+            border: 1.5px solid rgba(217, 4, 41, 0.32);
+            border-radius: 16px;
+            padding: 18px 16px;
+            margin-top: 6px;
+            font-weight: 700;
+            color: var(--pg-black);
+            font-size: 1.02rem;
+            line-height: 1.64;
+            text-align: center;
+            box-shadow: 0 6px 18px rgba(217, 4, 41, 0.08);
+        }
+
+        /* ==========================================
+           CARRUSEL DE FOTOS DE LA PAREJA (2, 4, 5, 6)
+        ========================================== */
+        .memories-section {
+            margin-top: 28px;
+            padding-top: 24px;
+            border-top: 1px solid rgba(20, 20, 24, 0.1);
+        }
+
+        .memories-header {
+            text-align: center;
+            margin-bottom: 16px;
+        }
+
+        .memories-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.2rem;
+            color: var(--pg-red);
+            line-height: 1.1;
+        }
+
+        .memories-hint {
+            font-size: 0.78rem;
+            color: var(--pg-ink-muted);
+            margin-top: 4px;
+        }
+
+        .carousel-container {
+            width: 100%;
+            max-width: 296px;
+            margin: 0 auto;
+            user-select: none;
+        }
+
+        .carousel-viewport {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 3 / 4.1;
+            border-radius: 18px;
+            overflow: hidden;
+            background: var(--pg-black);
+            border: 2.5px solid var(--pg-black);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+            touch-action: pan-y pinch-zoom;
+        }
+
+        .carousel-track {
+            display: flex;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: transform;
+        }
+
+        .carousel-slide {
+            flex: 0 0 100%;
+            width: 100%;
+            height: 100%;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .carousel-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            pointer-events: none;
+        }
+
+        .img-pos-2 {
+            object-position: center 38%;
+        }
+
+        .img-pos-4 {
+            object-position: center 42%;
+        }
+
+        .img-pos-5 {
+            object-position: center 68%;
+        }
+
+        .img-pos-6 {
+            object-position: center 88%;
+        }
+
+        .carousel-counter {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            z-index: 4;
+            background: rgba(20, 20, 24, 0.72);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            color: #fff;
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            pointer-events: none;
+        }
+
+        .carousel-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 4;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 1.5px solid rgba(255, 255, 255, 0.45);
+            background: rgba(20, 20, 24, 0.68);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+
+        .carousel-arrow:active {
+            transform: translateY(-50%) scale(0.9);
+            background: var(--pg-red);
+        }
+
+        .carousel-arrow.prev {
+            left: 9px;
+        }
+
+        .carousel-arrow.next {
+            right: 9px;
+        }
+
+        .carousel-arrow svg {
+            width: 18px;
+            height: 18px;
+            stroke: currentColor;
+            stroke-width: 2.5;
+            fill: none;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .carousel-dots {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 14px;
+        }
+
+        .carousel-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 999px;
+            border: none;
+            background: rgba(20, 20, 24, 0.22);
+            cursor: pointer;
+            transition: width 0.3s ease, background-color 0.3s ease;
+        }
+
+        .carousel-dot.active {
+            width: 24px;
+            background: var(--pg-red);
+        }
+
+        /* ==========================================
+           REGALO SORPRESA (APARECE A LOS 30 SEGUNDOS)
+        ========================================== */
+        .surprise-container {
+            display: none;
+            margin-top: 22px;
+            background: linear-gradient(145deg, var(--pg-black) 0%, #24171B 100%);
+            border: 2px solid var(--pg-red);
+            border-radius: 24px;
+            padding: 28px 20px 26px;
+            text-align: center;
+            color: #fff;
+            box-shadow:
+                0 18px 44px rgba(0, 0, 0, 0.7),
+                0 0 26px rgba(217, 4, 41, 0.38);
+            opacity: 0;
+            transform: translateY(24px) scale(0.95);
+            transition: opacity 0.75s ease, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .surprise-container.mounted {
+            display: block;
+        }
+
+        .surprise-container.revealed {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        .surprise-kicker {
+            display: inline-block;
+            background: rgba(217, 4, 41, 0.22);
+            border: 1px solid var(--pg-red-bright);
+            color: var(--pg-red-soft);
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            padding: 5px 14px;
+            border-radius: 999px;
+            margin-bottom: 10px;
+        }
+
+        .surprise-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.35rem;
+            color: #fff;
+            text-shadow: 0 2px 12px rgba(239, 35, 60, 0.65);
+            margin-bottom: 6px;
+        }
+
+        .surprise-desc {
+            font-size: 0.88rem;
+            color: rgba(255, 240, 243, 0.86);
+            margin-bottom: 18px;
+            line-height: 1.45;
+        }
+
+        .gift-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 0 auto;
+            outline: none;
+        }
+
+        .gift-svg-wrap {
+            position: relative;
+            width: 122px;
+            height: 122px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 14px;
+        }
+
+        .gift-glow {
+            position: absolute;
+            inset: 4px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 209, 102, 0.55) 0%, rgba(217, 4, 41, 0.35) 45%, transparent 72%);
+            animation: auraPulse 1.8s infinite ease-in-out;
+        }
+
+        .gift-svg {
+            width: 104px;
+            height: 104px;
+            position: relative;
+            z-index: 2;
+            filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.65));
+            animation: giftShake 2.3s infinite ease-in-out;
+        }
+
+        .gift-lid-group {
+            transform-origin: 50% 42px;
+            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
+        }
+
+        .gift-btn.opening .gift-svg {
+            animation: none;
+        }
+
+        .gift-btn.opening .gift-lid-group {
+            transform: translateY(-34px) rotate(-18deg) scale(1.05);
+            opacity: 0;
+        }
+
+        @keyframes giftShake {
+
+            0%,
+            65%,
+            100% {
+                transform: rotate(0deg) scale(1);
+            }
+
+            72% {
+                transform: rotate(-7deg) scale(1.05);
+            }
+
+            79% {
+                transform: rotate(7deg) scale(1.07);
+            }
+
+            86% {
+                transform: rotate(-5deg) scale(1.05);
+            }
+
+            93% {
+                transform: rotate(4deg) scale(1.02);
+            }
+        }
+
+        .gift-cta-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, var(--pg-red-bright) 0%, var(--pg-red-deep) 100%);
+            color: #fff;
+            border: 1.5px solid rgba(255, 255, 255, 0.9);
+            padding: 12px 26px;
+            border-radius: 999px;
+            font-size: 0.94rem;
+            font-weight: 700;
+            box-shadow: 0 8px 22px rgba(217, 4, 41, 0.55);
+            transition: transform 0.2s ease;
+        }
+
+        .gift-btn:active .gift-cta-pill {
+            transform: scale(0.95);
+        }
+
+        /* Aviso flotante cuando pasan los 30 segundos si está más arriba en la carta */
+        #surprise-toast {
+            position: fixed;
+            bottom: max(16px, env(safe-area-inset-bottom, 16px));
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            z-index: 60;
+            background: linear-gradient(135deg, var(--pg-red-bright), var(--pg-red-deep));
+            color: #fff;
+            border: 1.5px solid #fff;
+            padding: 10px 20px;
+            border-radius: 999px;
+            font-size: 0.84rem;
+            font-weight: 700;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6), 0 0 18px rgba(239, 35, 60, 0.6);
+            cursor: pointer;
+            opacity: 0;
+            pointer-events: none;
+            white-space: nowrap;
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+
+        #surprise-toast.visible {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateX(-50%) translateY(0);
+            animation: toastFloat 1.8s infinite ease-in-out;
+        }
+
+        @keyframes toastFloat {
+
+            0%,
+            100% {
+                transform: translateX(-50%) translateY(0);
+            }
+
+            50% {
+                transform: translateX(-50%) translateY(-5px);
+            }
+        }
+
+        /* ==========================================
+           VISOR DE FOTO COMPLETA AL TOCAR CARRUSEL
+        ========================================== */
+        #photo-lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 120;
+            background: rgba(12, 12, 16, 0.92);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        #photo-lightbox.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .lightbox-frame {
+            background: #fff;
+            padding: 8px;
+            border-radius: 18px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+            max-width: min(90vw, 360px);
+            max-height: 78dvh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lightbox-frame img {
+            max-width: 100%;
+            max-height: 72dvh;
+            border-radius: 12px;
+            object-fit: contain;
+            display: block;
+        }
+
+        .lightbox-close-hint {
+            margin-top: 14px;
+            color: #fff;
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            padding: 8px 18px;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 600;
+        }
+
+        /* Transición suave hacia floresamarillas_023.html */
+        #page-fade-out {
+            position: fixed;
+            inset: 0;
+            z-index: 200;
+            background: radial-gradient(circle, #1d050c 0%, #050508 100%);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.75s ease;
+        }
+
+        #page-fade-out.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        @media (max-width: 360px) {
+            #stage-letter {
+                padding-left: 12px;
+                padding-right: 12px;
+            }
+
+            .letter-sheet {
+                padding: 24px 17px 24px;
+                border-radius: 20px;
+            }
+
+            .letter-greeting {
+                font-size: 1.5rem;
+            }
+
+            .letter-body {
+                font-size: 0.96rem;
+                line-height: 1.7;
+            }
+
+            .intro-title {
+                font-size: 2.4rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Sonido original intacto -->
+    <audio id="musicPlayer" src="1.mp3" preload="auto" loop></audio>
+
+    <!-- Fondo 1.png -->
+    <div class="bg-wallpaper"></div>
+    <div class="bg-veil"></div>
+    <div id="ambient-particles"></div>
+
+    <!-- Botón de control de sonido -->
+    <button id="music-toggle" type="button" aria-label="Silenciar o activar música">🎵</button>
+
+    <!-- ==========================================
+         PASO 1: CORAZÓN PARA ABRIR
+    =========================================== -->
+    <section id="stage-heart" class="stage">
+        <div class="intro-card-glass">
+            <span class="badge-top">Para ti, Diana ❤️</span>
+            <h1 class="intro-title">Tengo algo para ti...</h1>
+            <p class="intro-subtitle">Guarda un pedacito de todo lo que siento por ti.</p>
+
+            <button class="heart-trigger-btn" id="openHeartBtn" type="button" aria-label="Abrir corazón">
+                <span class="heart-aura"></span>
+                <span class="heart-ring"></span>
+                <svg class="heart-svg" viewBox="0 0 120 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="pgHeartGrad" x1="20" y1="10" x2="100" y2="100"
+                            gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#FF3355" />
+                            <stop offset="52%" stop-color="#D90429" />
+                            <stop offset="100%" stop-color="#8A0018" />
+                        </linearGradient>
+                    </defs>
+                    <path
+                        d="M60 101C60 101 10 69.5 10 35.5C10 19.2 22.8 7 38.2 7C47.8 7 55.9 11.9 60 19.4C64.1 11.9 72.2 7 81.8 7C97.2 7 110 19.2 110 35.5C110 69.5 60 101 60 101Z"
+                        fill="url(#pgHeartGrad)" stroke="#141418" stroke-width="5.5" stroke-linejoin="round" />
+                    <path d="M36 18C26.5 18 19.5 25 19.5 34.5" stroke="rgba(255,255,255,0.6)" stroke-width="4"
+                        stroke-linecap="round" />
+                </svg>
+            </button>
+
+            <div class="tap-pill">
+                <span>❤️</span>
+                <span>Toca el corazón para abrir</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         PASO 2: SOBRE / CARTA PRESENTABLE LISTA PARA ABRIR
+    =========================================== -->
+    <section id="stage-envelope" class="stage hidden">
+        <div class="envelope-scene-wrap">
+            <span class="envelope-kicker-pill">💌 Entrega Especial</span>
+            <div class="envelope-heading">Una carta para ti, Diana</div>
+
+            <div class="envelope-stage-float" id="envelopeFloatWrap">
+                <div class="envelope-box" id="envelopeBox" role="button" tabindex="0" aria-label="Abrir carta">
+                    <!-- Interior oscuro del sobre (forro Negro Garu con borde Rojo Pucca) -->
+                    <svg class="env-back-svg" viewBox="0 0 340 236" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="2" y="2" width="336" height="232" rx="16" fill="#181820" stroke="#D90429"
+                            stroke-width="3" />
+                    </svg>
+
+                    <!-- Hoja real asomando desde adentro del sobre -->
+                    <div class="env-letter-preview">
+                        <div class="env-letter-preview-title">Para ti, Diana. ❤️</div>
+                        <p class="env-letter-preview-snippet">
+                            Diana, te amo desde el día en que te conocí. Nunca imaginé encontrar a alguien tan similar a
+                            mí...
+                        </p>
+                    </div>
+
+                    <!-- Pliegues laterales e inferior en papel marfil con sombras realistas -->
+                    <svg class="env-pocket-svg" viewBox="0 0 340 236" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <filter id="foldShadowSide" x="-10%" y="-10%" width="120%" height="120%">
+                                <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#141418"
+                                    flood-opacity="0.16" />
+                            </filter>
+                            <filter id="foldShadowBottom" x="-10%" y="-15%" width="120%" height="130%">
+                                <feDropShadow dx="0" dy="-4" stdDeviation="5" flood-color="#141418"
+                                    flood-opacity="0.18" />
+                            </filter>
+                            <linearGradient id="ivorySideLeft" x1="0" y1="0" x2="170" y2="140"
+                                gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#FFFDFD" />
+                                <stop offset="100%" stop-color="#F7E7EA" />
+                            </linearGradient>
+                            <linearGradient id="ivorySideRight" x1="340" y1="0" x2="170" y2="140"
+                                gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#FFFDFD" />
+                                <stop offset="100%" stop-color="#F5E3E7" />
+                            </linearGradient>
+                            <linearGradient id="ivoryBottom" x1="170" y1="108" x2="170" y2="236"
+                                gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#FFFFFF" />
+                                <stop offset="100%" stop-color="#FCEEF0" />
+                            </linearGradient>
+                            <clipPath id="envRoundedClip">
+                                <rect x="2" y="2" width="336" height="232" rx="16" />
+                            </clipPath>
+                        </defs>
+
+                        <g clip-path="url(#envRoundedClip)">
+                            <!-- Pliegue izquierdo -->
+                            <path d="M0 8 L176 126 L0 236 Z" fill="url(#ivorySideLeft)" filter="url(#foldShadowSide)" />
+                            <!-- Pliegue derecho -->
+                            <path d="M340 8 L164 126 L340 236 Z" fill="url(#ivorySideRight)"
+                                filter="url(#foldShadowSide)" />
+                            <!-- Pliegue inferior redondeado -->
+                            <path d="M-4 236 L148 118 Q170 101 192 118 L344 236 Z" fill="url(#ivoryBottom)"
+                                filter="url(#foldShadowBottom)" />
+                            <!-- Costura fina decorativa inferior en rojo y negro -->
+                            <path d="M12 226 L153 123 Q170 110 187 123 L328 226" stroke="#D90429" stroke-opacity="0.35"
+                                stroke-width="1.3" stroke-dasharray="4 4" fill="none" />
+                            <!-- Franja inferior bicolor Pucca & Garu -->
+                            <rect x="0" y="229" width="340" height="7" fill="#141418" />
+                            <rect x="0" y="226" width="340" height="3.5" fill="#D90429" />
+                        </g>
+
+                        <!-- Marco exterior nítido del sobre -->
+                        <rect x="2" y="2" width="336" height="232" rx="16" stroke="#141418" stroke-width="3"
+                            fill="none" />
+                    </svg>
+
+                    <!-- Destinataria escrita en el frente del sobre -->
+                    <div class="env-front-label">
+                        <div class="env-front-to">Para: Diana ❤️</div>
+                        <div class="env-front-sub">Ábrela con amor</div>
+                    </div>
+
+                    <!-- Solapa superior 3D de doble cara (exterior Rojo Pucca con cinta negra, interior forro oscuro) -->
+                    <div class="env-flap-wrap">
+                        <div class="env-flap-face env-flap-front">
+                            <svg class="env-flap-svg" viewBox="0 0 340 148" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <filter id="flapDropShadow" x="-8%" y="-5%" width="116%" height="125%">
+                                        <feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#141418"
+                                            flood-opacity="0.38" />
+                                    </filter>
+                                    <linearGradient id="crimsonFlapGrad" x1="170" y1="0" x2="170" y2="138"
+                                        gradientUnits="userSpaceOnUse">
+                                        <stop offset="0%" stop-color="#EF233C" />
+                                        <stop offset="58%" stop-color="#D90429" />
+                                        <stop offset="100%" stop-color="#9B001B" />
+                                    </linearGradient>
+                                </defs>
+                                <path d="M3 17 Q3 2 18 2 L322 2 Q337 2 337 17 L190 126 Q170 141 150 126 Z"
+                                    fill="url(#crimsonFlapGrad)" stroke="#141418" stroke-width="3"
+                                    filter="url(#flapDropShadow)" />
+                                <path d="M16 11 L324 11 L184 116 Q170 127 156 116 Z" stroke="rgba(255,255,255,0.45)"
+                                    stroke-width="1.4" stroke-dasharray="5 4" fill="none" />
+                                <path d="M159 3.5 H181 V133 Q170 138 159 133 Z" fill="#141418" fill-opacity="0.92" />
+                            </svg>
+                        </div>
+                        <div class="env-flap-face env-flap-inner">
+                            <svg class="env-flap-svg" viewBox="0 0 340 148" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M3 131 Q3 146 18 146 L322 146 Q337 146 337 131 L190 22 Q170 7 150 22 Z"
+                                    fill="#22181E" stroke="#D90429" stroke-width="2.5" />
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Sello de lacre 3D realista en Negro Garu y Rojo Pucca -->
+                    <div class="wax-seal-wrap">
+                        <svg class="wax-seal-svg" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <radialGradient id="waxOuter" cx="35%" cy="30%" r="70%">
+                                    <stop offset="0%" stop-color="#353542" />
+                                    <stop offset="55%" stop-color="#181820" />
+                                    <stop offset="100%" stop-color="#0B0B0F" />
+                                </radialGradient>
+                                <radialGradient id="waxInner" cx="35%" cy="30%" r="70%">
+                                    <stop offset="0%" stop-color="#FF3355" />
+                                    <stop offset="65%" stop-color="#D90429" />
+                                    <stop offset="100%" stop-color="#8A0018" />
+                                </radialGradient>
+                            </defs>
+                            <!-- Borde orgánico de cera -->
+                            <path
+                                d="M40 4 C47 4 52 8 58 11 C65 14 71 19 73 26 C76 33 75 40 74 47 C73 55 70 62 64 67 C58 72 50 75 42 76 C34 76 26 74 19 69 C13 64 8 57 6 49 C4 41 5 33 8 25 C11 18 17 12 24 8 C30 5 35 4 40 4 Z"
+                                fill="url(#waxOuter)" stroke="#D90429" stroke-width="2.2" />
+                            <!-- Anillo interior en relieve -->
+                            <circle cx="40" cy="40" r="24" fill="url(#waxInner)" stroke="#FFD166" stroke-width="1.6" />
+                            <circle cx="40" cy="40" r="20" stroke="rgba(20,20,24,0.45)" stroke-width="1.2"
+                                fill="none" />
+                            <!-- Corazón central grabado -->
+                            <path
+                                d="M40 52C40 52 25 42.2 25 32C25 27.2 28.8 23.5 33.4 23.5C36.3 23.5 38.8 25 40 27.3C41.2 25 43.7 23.5 46.6 23.5C51.2 23.5 55 27.2 55 32C55 42.2 40 52 40 52Z"
+                                fill="#FFFDFC" stroke="#141418" stroke-width="1.8" />
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <button class="envelope-open-btn" id="openEnvelopeBtn" type="button">
+                <span>💌</span>
+                <span>Toca la carta para abrirla</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         PASO 3: CARTA ABIERTA + CARRUSEL + SORPRESA (30s)
+    =========================================== -->
+    <section id="stage-letter" class="stage hidden">
+        <div class="letter-wrapper">
+            <article class="letter-sheet">
+                <header class="letter-header">
+                    <div class="letter-emblem">❤️</div>
+                    <span class="letter-kicker">Con todo mi amor</span>
+                    <h2 class="letter-greeting">Para ti, Diana. ❤️</h2>
+                    <div class="letter-divider"><span>♥</span></div>
+                </header>
+
+                <!-- Texto exacto de la imagen -->
+                <div class="letter-body">
+                    <p>
+                        Diana, te amo desde el día en que te conocí. Nunca imaginé encontrar a alguien tan similar a mí,
+                        alguien con quien pudiera sentirme tan cómodo, ser yo mismo y compartir tantas cosas bonitas.
+                    </p>
+                    <p>
+                        Siempre he creído que las casualidades no existen, por eso agradezco todas las noches a Dios por
+                        haberte puesto en mi camino. No sabes lo feliz que me hace tenerte en mi vida y poder llamarte
+                        mi enamorada.
+                    </p>
+                    <p>
+                        Me siento muy feliz estando a tu lado. No sé qué nos tenga preparado el futuro, pero hay algo
+                        que deseo de todo corazón: que, pase lo que pase, nunca cambie ese amor tan bonito que nos
+                        tenemos y que siempre encontremos motivos para seguir eligiéndonos.
+                    </p>
+                    <p>
+                        Aunque apenas llevamos un mes, este tiempo me ha permitido darme cuenta de algo que tengo muy
+                        claro: eres la mujer con la que quiero compartir mi vida. Quiero seguir conociéndote, descubrir
+                        nuevas cosas de ti, acompañarte en tus días buenos y también en los difíciles.
+                    </p>
+                    <p>
+                        No existe nada en este mundo que me haga dudar del amor que siento por ti. Gracias por enseñarme
+                        que el amor no depende de lo material, sino de los sentimientos, los detalles, el tiempo y las
+                        ganas de estar con alguien.
+                    </p>
+                    <p>
+                        Eres una grandiosa mujer, Diana, y quiero que nunca dudes de lo mucho que vales para mí. Deseo
+                        cumplir muchos meses más contigo, vivir miles de momentos a tu lado y que algún día podamos
+                        mirar atrás y recordar con una sonrisa lo bonito que fue nuestro comienzo.
+                    </p>
+                    <p class="letter-remember-intro">
+                        Y si hay algo que quiero que recuerdes siempre, es esto:
+                    </p>
+                    <div class="letter-final-quote">
+                        No sé cuánto dure la vida, pero si algo tengo claro, es que mientras esté en ella, quiero seguir
+                        eligiéndote a ti. ❤️
+                    </div>
+                </div>
+
+                <!-- Carrusel táctil de fotos decorativas (2.png, 4.png, 5.png, 6.png) -->
+                <div class="memories-section">
+                    <div class="memories-header">
+                        <h3 class="memories-title">Tú y Yo ❤️</h3>
+                        <p class="memories-hint">Desliza para ver nuestras fotos o tócalas para ampliar</p>
+                    </div>
+
+                    <div class="carousel-container" id="photoCarousel">
+                        <div class="carousel-viewport" id="carouselViewport">
+                            <span class="carousel-counter" id="carouselCounter">1 / 4</span>
+
+                            <button class="carousel-arrow prev" id="prevSlideBtn" type="button"
+                                aria-label="Foto anterior">
+                                <svg viewBox="0 0 24 24">
+                                    <polyline points="15 18 9 12 15 6"></polyline>
+                                </svg>
+                            </button>
+
+                            <div class="carousel-track" id="carouselTrack">
+                                <div class="carousel-slide" data-photo="2.png">
+                                    <img src="2.png" class="img-pos-2" alt="Nosotros 1" loading="eager">
+                                </div>
+                                <div class="carousel-slide" data-photo="4.png">
+                                    <img src="4.png" class="img-pos-4" alt="Nosotros 2" loading="eager">
+                                </div>
+                                <div class="carousel-slide" data-photo="5.png">
+                                    <img src="5.png" class="img-pos-5" alt="Nosotros 3" loading="eager">
+                                </div>
+                                <div class="carousel-slide" data-photo="6.png">
+                                    <img src="6.png" class="img-pos-6" alt="Nosotros 4" loading="eager">
+                                </div>
+                            </div>
+
+                            <button class="carousel-arrow next" id="nextSlideBtn" type="button"
+                                aria-label="Siguiente foto">
+                                <svg viewBox="0 0 24 24">
+                                    <polyline points="9 18 15 12 9 6"></polyline>
+                                </svg>
+                            </button>
+                        </div>
+
+                        <div class="carousel-dots" id="carouselDots">
+                            <button type="button" class="carousel-dot active" data-index="0"
+                                aria-label="Ir a foto 1"></button>
+                            <button type="button" class="carousel-dot" data-index="1" aria-label="Ir a foto 2"></button>
+                            <button type="button" class="carousel-dot" data-index="2" aria-label="Ir a foto 3"></button>
+                            <button type="button" class="carousel-dot" data-index="3" aria-label="Ir a foto 4"></button>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Regalo sorpresa: aparece recién a los 30 segundos de abrir la carta -->
+            <div class="surprise-container" id="surpriseContainer">
+                <span class="surprise-kicker">✨ Sorpresa para ti ✨</span>
+                <h3 class="surprise-title">Tengo un regalo más para ti</h3>
+                <p class="surprise-desc">Toca tu regalo sorpresa para descubrir lo que preparé para ti.</p>
+
+                <button class="gift-btn" id="openGiftBtn" type="button" aria-label="Abrir regalo sorpresa">
+                    <div class="gift-svg-wrap">
+                        <span class="gift-glow"></span>
+                        <svg class="gift-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="22" cy="28" r="3" fill="#FFD166" />
+                            <circle cx="98" cy="24" r="3.5" fill="#FFD166" />
+                            <circle cx="104" cy="54" r="2.5" fill="#FF4D6D" />
+                            <rect x="22" y="50" width="76" height="56" rx="8" fill="#D90429" stroke="#141418"
+                                stroke-width="4.5" />
+                            <rect x="52" y="50" width="16" height="56" fill="#141418" />
+                            <rect x="55" y="50" width="10" height="56" fill="#23232C" />
+                            <line x1="24" y1="76" x2="96" y2="76" stroke="#141418" stroke-width="10" />
+                            <g class="gift-lid-group">
+                                <path d="M60 34C51 18 33 17 31 27C29 36 47 39 60 36Z" fill="#141418" stroke="#FFD166"
+                                    stroke-width="2" />
+                                <path d="M60 34C69 18 87 17 89 27C91 36 73 39 60 36Z" fill="#141418" stroke="#FFD166"
+                                    stroke-width="2" />
+                                <circle cx="60" cy="34" r="6" fill="#FFD166" stroke="#141418" stroke-width="2.5" />
+                                <rect x="16" y="36" width="88" height="17" rx="6" fill="#EF233C" stroke="#141418"
+                                    stroke-width="4.5" />
+                                <rect x="51" y="36" width="18" height="17" fill="#141418" />
+                            </g>
+                        </svg>
+                    </div>
+                    <span class="gift-cta-pill">🎁 Abrir Regalo Sorpresa</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Aviso flotante cuando aparece el regalo sorpresa a los 30s -->
+    <button id="surprise-toast" type="button">🎁 ¡Tienes una sorpresa al final! Ver ↓</button>
+
+    <!-- Visor para ver foto completa -->
+    <div id="photo-lightbox" role="dialog" aria-label="Vista previa de foto">
+        <div class="lightbox-frame">
+            <img id="lightbox-img" src="" alt="Foto de pareja">
+        </div>
+        <div class="lightbox-close-hint">Toca en cualquier parte para cerrar</div>
+    </div>
+
+    <!-- Transición suave hacia las flores -->
+    <div id="page-fade-out"></div>
+
+    <script>
+        const music = document.getElementById('musicPlayer');
+        const musicToggle = document.getElementById('music-toggle');
+        const stageHeart = document.getElementById('stage-heart');
+        const stageEnvelope = document.getElementById('stage-envelope');
+        const stageLetter = document.getElementById('stage-letter');
+        const openHeartBtn = document.getElementById('openHeartBtn');
+        const envelopeBox = document.getElementById('envelopeBox');
+        const surpriseContainer = document.getElementById('surpriseContainer');
+        const surpriseToast = document.getElementById('surprise-toast');
+        const openGiftBtn = document.getElementById('openGiftBtn');
+        const ambientContainer = document.getElementById('ambient-particles');
+        const lightbox = document.getElementById('photo-lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const pageFadeOut = document.getElementById('page-fade-out');
+
+        let isMusicPlaying = false;
+        let envelopeOpened = false;
+        let surpriseRevealed = false;
+        const SURPRISE_DELAY_MS = 30000; // 30 segundos exactos desde que se abre la carta
+
+        // Precarga de imágenes
+        ['1.png', '2.png', '4.png', '5.png', '6.png'].forEach(src => {
+            const img = new Image();
+            img.src = src;
+        });
+
+        function ensureMusicPlays() {
+            if (!isMusicPlaying) {
+                music.volume = 1.0;
+                music.play().then(() => {
+                    isMusicPlaying = true;
+                    musicToggle.textContent = '🎵';
+                    musicToggle.classList.add('visible');
+                }).catch(() => {
+                    musicToggle.classList.add('visible');
+                });
+            }
+        }
+
+        musicToggle.addEventListener('click', () => {
+            if (music.paused) {
+                music.play();
+                isMusicPlaying = true;
+                musicToggle.textContent = '🎵';
+            } else {
+                music.pause();
+                musicToggle.textContent = '🔇';
+            }
+        });
+
+        // Partículas flotantes suaves
+        function spawnParticle() {
+            const el = document.createElement('div');
+            el.className = 'floating-particle';
+            const symbols = ['❤️', '🖤', '♥', '✨', '❤️'];
+            const pick = symbols[Math.floor(Math.random() * symbols.length)];
+            el.textContent = pick;
+            if (pick === '♥') {
+                el.style.color = Math.random() > 0.4 ? '#D90429' : '#141418';
+                el.style.textShadow = '0 0 8px rgba(255,255,255,0.5)';
+            }
+            el.style.left = (Math.random() * 92 + 4) + 'vw';
+            el.style.fontSize = (Math.random() * 11 + 13) + 'px';
+            const duration = Math.random() * 4 + 5.5;
+            el.style.animationDuration = duration + 's';
+            el.style.setProperty('--drift', (Math.random() * 46 - 23) + 'px');
+            el.style.setProperty('--rot', (Math.random() * 50 - 25) + 'deg');
+            ambientContainer.appendChild(el);
+            setTimeout(() => el.remove(), duration * 1000);
+        }
+        setInterval(spawnParticle, 600);
+
+        function burstHearts(x, y) {
+            for (let i = 0; i < 14; i++) {
+                const dot = document.createElement('div');
+                dot.textContent = i % 3 === 0 ? '🖤' : '❤️';
+                dot.style.position = 'fixed';
+                dot.style.left = x + 'px';
+                dot.style.top = y + 'px';
+                dot.style.fontSize = (Math.random() * 10 + 14) + 'px';
+                dot.style.pointerEvents = 'none';
+                dot.style.zIndex = '150';
+                dot.style.transition = 'transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.8s ease';
+                document.body.appendChild(dot);
+
+                const angle = (Math.PI * 2 * i) / 14;
+                const dist = Math.random() * 68 + 42;
+                const dx = Math.cos(angle) * dist;
+                const dy = Math.sin(angle) * dist;
+
+                requestAnimationFrame(() => {
+                    dot.style.transform = `translate(${dx}px, ${dy}px) scale(0.5)`;
+                    dot.style.opacity = '0';
+                });
+                setTimeout(() => dot.remove(), 850);
+            }
+        }
+
+        // PASO 1 -> PASO 2: Abrir corazón -> Mostrar sobre (SIN MÚSICA AQUÍ)
+        openHeartBtn.addEventListener('click', () => {
+            const rect = openHeartBtn.getBoundingClientRect();
+            burstHearts(rect.left + rect.width / 2, rect.top + rect.height / 2);
+
+            stageHeart.classList.add('hidden');
+            setTimeout(() => {
+                stageEnvelope.classList.remove('hidden');
+            }, 360);
+        });
+
+        // PASO 2 -> PASO 3: Abrir la carta -> AQUÍ recién suena 1.mpeg e inicia la cuenta de 30s
+        const openEnvelopeBtn = document.getElementById('openEnvelopeBtn');
+        const envelopeFloatWrap = document.getElementById('envelopeFloatWrap');
+
+        function openEnvelope() {
+            if (envelopeOpened) return;
+            envelopeOpened = true;
+
+            // La música 1.mpeg suena únicamente al momento de tocar/abrir la carta
+            ensureMusicPlays();
+
+            envelopeFloatWrap.classList.add('stopped');
+            envelopeBox.classList.add('opening');
+
+            setTimeout(() => {
+                stageEnvelope.classList.add('hidden');
+                document.body.classList.add('reading-mode');
+                stageLetter.classList.remove('hidden');
+                startCarouselAutoPlay();
+
+                // Recién a los 30 segundos de abierta la carta aparece la sorpresa
+                setTimeout(() => {
+                    revealSurpriseGift();
+                }, SURPRISE_DELAY_MS);
+            }, 1150);
+        }
+
+        envelopeBox.addEventListener('click', openEnvelope);
+        openEnvelopeBtn.addEventListener('click', openEnvelope);
+        envelopeBox.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') openEnvelope();
+        });
+
+        function revealSurpriseGift() {
+            if (surpriseRevealed) return;
+            surpriseRevealed = true;
+
+            surpriseContainer.classList.add('mounted');
+            requestAnimationFrame(() => {
+                requestAnimationFrame(() => {
+                    surpriseContainer.classList.add('revealed');
+                    checkSurpriseVisibility();
+                });
+            });
+        }
+
+        function checkSurpriseVisibility() {
+            if (!surpriseRevealed) return;
+            const rect = surpriseContainer.getBoundingClientRect();
+            const isVisibleInViewport = rect.top < window.innerHeight - 60;
+            if (isVisibleInViewport) {
+                surpriseToast.classList.remove('visible');
+            } else {
+                surpriseToast.classList.add('visible');
+            }
+        }
+
+        stageLetter.addEventListener('scroll', () => {
+            if (surpriseRevealed) checkSurpriseVisibility();
+        }, { passive: true });
+
+        surpriseToast.addEventListener('click', () => {
+            surpriseToast.classList.remove('visible');
+            surpriseContainer.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+
+        // ==========================================
+        // LÓGICA DEL CARRUSEL TÁCTIL DE FOTOS
+        // ==========================================
+        const carouselTrack = document.getElementById('carouselTrack');
+        const carouselViewport = document.getElementById('carouselViewport');
+        const carouselCounter = document.getElementById('carouselCounter');
+        const prevSlideBtn = document.getElementById('prevSlideBtn');
+        const nextSlideBtn = document.getElementById('nextSlideBtn');
+        const dots = document.querySelectorAll('.carousel-dot');
+        const slides = document.querySelectorAll('.carousel-slide');
+        const totalSlides = slides.length;
+
+        let currentSlide = 0;
+        let carouselTimer = null;
+        let touchStartX = 0;
+        let touchStartY = 0;
+        let touchDeltaX = 0;
+        let isSwiping = false;
+
+        function goToSlide(index) {
+            currentSlide = (index + totalSlides) % totalSlides;
+            carouselTrack.style.transform = `translateX(-${currentSlide * 100}%)`;
+            carouselCounter.textContent = `${currentSlide + 1} / ${totalSlides}`;
+            dots.forEach((dot, idx) => {
+                dot.classList.toggle('active', idx === currentSlide);
+            });
+        }
+
+        function startCarouselAutoPlay() {
+            clearInterval(carouselTimer);
+            carouselTimer = setInterval(() => {
+                if (!lightbox.classList.contains('active')) {
+                    goToSlide(currentSlide + 1);
+                }
+            }, 4200);
+        }
+
+        prevSlideBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            goToSlide(currentSlide - 1);
+            startCarouselAutoPlay();
+        });
+
+        nextSlideBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            goToSlide(currentSlide + 1);
+            startCarouselAutoPlay();
+        });
+
+        dots.forEach(dot => {
+            dot.addEventListener('click', () => {
+                const idx = parseInt(dot.getAttribute('data-index'), 10);
+                goToSlide(idx);
+                startCarouselAutoPlay();
+            });
+        });
+
+        // Soporte táctil suave para deslizar con el dedo en celular
+        carouselViewport.addEventListener('touchstart', (e) => {
+            touchStartX = e.touches[0].clientX;
+            touchStartY = e.touches[0].clientY;
+            touchDeltaX = 0;
+            isSwiping = true;
+            clearInterval(carouselTimer);
+        }, { passive: true });
+
+        carouselViewport.addEventListener('touchmove', (e) => {
+            if (!isSwiping) return;
+            const dx = e.touches[0].clientX - touchStartX;
+            const dy = e.touches[0].clientY - touchStartY;
+            if (Math.abs(dx) > Math.abs(dy)) {
+                touchDeltaX = dx;
+            }
+        }, { passive: true });
+
+        carouselViewport.addEventListener('touchend', () => {
+            if (!isSwiping) return;
+            isSwiping = false;
+            if (Math.abs(touchDeltaX) > 40) {
+                if (touchDeltaX < 0) {
+                    goToSlide(currentSlide + 1);
+                } else {
+                    goToSlide(currentSlide - 1);
+                }
+            }
+            startCarouselAutoPlay();
+        });
+
+        // Tocar foto para abrir en pantalla completa
+        slides.forEach(slide => {
+            slide.addEventListener('click', () => {
+                if (Math.abs(touchDeltaX) > 12) return;
+                const src = slide.getAttribute('data-photo');
+                lightboxImg.src = src;
+                lightbox.classList.add('active');
+            });
+        });
+
+        lightbox.addEventListener('click', () => {
+            lightbox.classList.remove('active');
+        });
+
+        // Abrir regalo sorpresa -> Ir a floresamarillas_023.html
+        openGiftBtn.addEventListener('click', () => {
+            openGiftBtn.classList.add('opening');
+            const rect = openGiftBtn.getBoundingClientRect();
+            burstHearts(rect.left + rect.width / 2, rect.top + rect.height / 2);
+
+            setTimeout(() => {
+                pageFadeOut.classList.add('active');
+            }, 420);
+
+            setTimeout(() => {
+                window.location.href = 'floresamarillas_023.html';
+            }, 1100);
+        });
+    </script>
+</body>
+
+</html>
